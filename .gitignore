@@ -1,0 +1,14 @@
+门店数据/
+自动收件箱/
+runtime/ai/
+node_modules/
+*.sqlite*
+*.log
+*.gguf
+*.exe
+*.dll
+.env*
+接入凭证.json
+自动同步.json
+isolated-*/
+*.zip
