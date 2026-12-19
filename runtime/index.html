@@ -6,7 +6,7 @@
 [hidden]{display:none!important}#bar,#sync{display:flex;align-items:center;gap:7px;padding:9px 4%;background:white;overflow:auto}#bar button{white-space:nowrap;border:0;font-weight:bold}#sync{padding:5px 4%;background:#e4ede6;font-size:13px}#sync button{padding:4px 10px;font-size:13px}#net{margin-right:auto}section.panel{background:white;border-radius:16px;padding:24px;overflow-wrap:anywhere}section.panel p{margin:12px 0;color:#557065}section.panel button{margin:4px}section.panel input[type=number]{padding:7px;width:70px}#queueList,#report,#ruleList,.kpi{display:grid;gap:10px;margin:14px 0}#queueList{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}#ruleList>div,#queueList>div{background:#f8faf7!important;border-color:#dce5db!important;margin:0!important;padding:14px!important}.kpi{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.kpi>div,#report,.wx,#notice{padding:14px;background:#e7f3e9;border-radius:10px}#notice{margin-bottom:14px;color:#973516;background:#ffe6d6}#report,#cOut{white-space:pre-line}.crow{cursor:pointer;display:block;border-bottom:1px solid #eee;padding:6px}.crow:hover{background:#eef6ef}#webhook{width:100%}.platlinks a{color:#18634f;margin-right:17px}#info svg{display:block;max-width:100%;margin:auto}#p1 label{margin:6px}#p1 select{width:220px}#net.error{color:#a52f1f;font-weight:bold}#sync{flex-wrap:wrap}#alert{display:none}@media(max-width:750px){header{gap:6px}header b{font-size:20px}#bar{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px}#bar button{font-size:13px;padding:7px 2px}section.panel{padding:14px}#p1 label{max-width:100%}#sync{font-size:12px}#channel{max-width:140px}}
 #feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#feeds>div{padding:16px;border-radius:12px;background:#edf6ef}#editor button,#editor select{padding:8px;font-size:14px}#gen{background:#155e50;color:white}#bar{flex-wrap:wrap}#draft{height:120px}#imp{width:770px;max-width:96vw;max-height:94vh;padding:20px}#dropFiles{margin:15px 0;padding:17px;border:1.5px dashed #92b8a6;background:#f1f8f3;border-radius:12px;text-align:center}#dropFiles.over{background:#ddf3e1;border-color:#116445}#imp select,#imp button{font-size:14px;padding:7px 11px}#imp details{margin:12px 0}#imp summary{color:#17604b;font-weight:bold}#imp textarea,#imp details .row{margin-top:8px}#imports>div{border-bottom:1px solid #e4ebe4;padding:8px 0;gap:6px}#imports b{font-size:14px;overflow-wrap:anywhere;flex:1;min-width:110px}#imp .invalid,#impStatus{color:#a54223}#importStats{margin-top:10px;padding:10px;background:#f6f5ef;border-radius:9px}#impFoot{position:sticky;bottom:-20px;padding:12px 0;background:white;border-top:1px solid #e4e8e2}#impFoot small{flex:1;min-width:160px}#imp #preview{max-height:190px;font-size:14px}#imp #preview:empty{display:none}#preview .tag{margin-right:5px}#imports .invalid{width:100%}#impFoot button:disabled{opacity:.6}#imp button{min-height:36px}@media(max-width:600px){#imp{padding:14px}#impFoot{bottom:-14px}#imp h2{font-size:17px}#impFoot small{min-width:122px}#imports b{flex-basis:100%}#dropFiles{padding:12px 6px}}
 
-#autoPanel{padding:14px;border-radius:12px;background:#f4f5ef;margin:10px 0}#autoPanel p,#feeds p{margin-bottom:4px}#feeds>div{display:flex;flex-direction:column}#feeds small{flex:1}#p7 details{background:#fff8e8;padding:14px;border-radius:12px}#p7 summary{font-weight:bold}#p7 h3{margin:18px 0 8px}</style>
+#autoPanel{padding:14px;border-radius:12px;background:#f4f5ef;margin:10px 0}#autoPanel p,#feeds p{margin-bottom:4px}#feeds>div{display:flex;flex-direction:column}#feeds small{flex:1}#p7 details{background:#fff8e8;padding:14px;border-radius:12px}#p7 summary{font-weight:bold}#p7 h3{margin:18px 0 8px}#routeNote{display:block;margin-top:10px}#publishNow[hidden]{display:none!important}#publishMode{width:100%}</style>
 <header><svg width="46" height="43" viewBox="0 0 50 46" aria-hidden="true"><path fill="none" stroke="#ffbd68" stroke-width="2.5" stroke-linecap="round" d="M14 19V12Q14 6 21 6H46M20 19V13Q20 11 25 11H46M26 19V15M33 19V15"/><path fill="#ffbd68" d="M2 21H46Q43 36 30 39H18Q5 35 2 21M15 41H33V44H15"/></svg><b>陶仙居</b><span>鱼籽炸酱面　 /　 外卖评价助手</span>
 <select id=mode class=push onchange="switchMode()" aria-label="数据空间"><option value=demo>演示 · 模拟数据</option><option value=shop>门店 · 共享数据</option></select><button onclick="helpBox()">使用说明</button><button class=hot onclick="openImport()">＋ 多平台导入</button></header>
 <div id=bar><button onclick="pane(0)">评价处理</button><button onclick="pane(1)">批量队列</button><button onclick="pane(2)">规则模板</button><button onclick="pane(3)">差评提醒</button><button onclick="pane(4)">申诉与赠券</button><button onclick="pane(5)">经营复盘</button><button onclick="pane(6)">数据管理</button><button onclick="pane(7)">平台监测</button></div><div id=sync><span id=net>正在连接</span><button hidden id=refresh onclick="location.reload()">重新加载</button><button id=pairBtn onclick="pair()">手机配对</button><button id=exitBtn onclick="logout()">断开手机</button></div><main hidden><div id=notice role=alert hidden></div><div id=persistWarn></div><div class=panel id=p0><div class=row><h1>评价工作台</h1><small id=summary></small><button class=push onclick="soundTest()" id=sound>试听提醒</button><button onclick="testBox()">分类自测</button></div>
@@ -14,7 +14,7 @@
 <article><nav id=nav></nav><div id=list></div></article>
 <aside id=editor></aside></div>
 </div><section class=panel id=p1 hidden><h2>批量生成草稿</h2><p>仅生成待审核草稿，定时任务由打开工作台的服务器电脑执行。</p><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end">
-<label><input type="checkbox" id="autoSwitch"> 每日自动备稿</label>
+<label><input type="checkbox" id="autoSwitch"> 每日自动备稿（定时仅影响备稿）</label>
 <label>模式 <select id="autoMode">
 <option value="recommended">推荐：好评自动备好，中评确认，差评人工</option>
 <option value="allconfirm">全部人工确认（好/中评都要确认）</option>
@@ -52,7 +52,7 @@
 <label>平台筛选<select id="cPlatform" style="width:100%"><option value="">全部平台</option><option>美团样式</option><option>大众点评样式</option><option>高德样式</option><option>店主导入</option><option>饿了么</option><option>抖音</option><option>Google</option></select></label>
 <label>档位筛选（判档口径）<select id="cStar" style="width:100%"><option value="">全部档位</option><option value="good">好评档 4-5星（严重问题除外）</option><option value="mid">中评档 3星或中性反馈</option><option value="bad">差评档 1-2星/无星级严重问题</option></select></label></div><div id=cOut></div></section>
 <section class=panel id=p6 hidden><h2>数据管理</h2><p>数据保存在服务器电脑的 SQLite 数据库。备份包含当前空间的评价、登记、规则、队列、日志和负责人，不含配对凭证与机器人地址。</p><h3>导入与清理</h3><button onclick="openImport()">导入评价</button> <button onclick="dedup()">评价去重</button><h3>导出与恢复</h3><footer> <button  onclick="backup()">备份</button><button onclick="$('restore').click()">恢复备份</button><input id=restore hidden type=file accept=".json" onchange="restoreFile(this)"><button onclick="exportData()">导出处理记录</button><button onclick="wipe()">重置当前空间</button></footer><button onclick="exportData(true)">导出已发布历史</button><p>操作前请先备份。演示空间与门店空间分开，恢复仅支持本版对应空间的 JSON。</p></section><section class=panel id=p7 hidden><div class=row><h2>自动接收与起草</h2><button onclick="openImport()" class=push>手动导入</button><button class=main onclick="automationAction('sync')" id=nowSync>立即检查</button></div>
-<p>电脑服务运行时自动收件，差评优先生成草稿。仅在店主确认后复制，发布仍在平台完成。</p>
+<p>电脑服务运行时自动收件，差评优先生成草稿。默认逐条审核。商业模式可单独授权新好评自动发布，风险项交由店主。</p>
 <div id=autoPanel><div class=row id=robotControls></div><div id=jobInfo></div></div>
 <h3>四个平台</h3><div id=feeds></div>
 <details><summary>尚无接口授权，如何自动收件？</summary><p>在电脑上的「陶仙居门店版 → 自动收件箱」中打开对应平台目录。将商家导出的 XLSX、CSV、TSV 或 TXT 直接保存进去，可把已有导出工具的输出位置设为该目录。文件稳定后自动读取，原文件留在电脑上。请先移除个人信息。未接入授权服务时，工作台无法自行从店铺取回评价。</p><p>自动收件按平台和评价编号去重，缺少编号时参考时间、星级和脱敏正文。仅将一家门店的资料放入同一目录。格式错误时可用手动导入预览检查。</p></details>
@@ -192,20 +192,73 @@ if(!visible.includes(current))current=visible[0]
 $('list').innerHTML=visible.map((r,i)=>'<button class="'+(r===current?'chosen':'')+'" onclick="pick('+i+')"><div class=row><span class="tag '+tier(r)+'">'+names[tier(r)]+'</span><small>'+esc(platformName(r.platform))+' · '+(r.star?r.star+' 星':'无星级')+(classify(r.star,r.text).risk?' · 需人工核实':'')+'</small><small class=push>'+status(r)+'</small></div><p>'+esc(r.text)+'</p></button>').join('')
 if(!keep)editor()}
 function pick(i){current=visible[i];showList();if(innerWidth<951)$('editor').scrollIntoView({behavior:'smooth'})}
+let posting=false
+async function loadPublish(r){
+ const btn=$('publishNow'),line=$('routeNote')
+ if(!btn||!r||r.sent)return
+ if(mode==='demo'){
+  btn.hidden=false;btn.textContent='确认并模拟发布'
+  line.textContent='模拟环境 · 不连接外卖平台';gate();return
+ }
+ if(!r.feed){line.textContent='文件或手工评价没有平台授权编号，请复制后到商家后台发布。';return}
+ try{
+  const st=await api('publish/'+r.id)
+  if(btn!==$('publishNow')||r!==current)return
+  btn.hidden=!st.allowed
+  line.textContent=(st.note||'')+(st.allowed?'　发布目标为 '+platformName(r.platform)+'，请核对正文。':st.state==='sending'?'平台正在接收，请稍候。':!st.note?'当前评价没有可用的回复接口。':'')
+  gate()
+ }catch{line.textContent='无法查询发布状态，请检查连接。'}
+}
+async function submitReply(){
+ const r=current,box=$('draft'),d=box?.value
+ if(posting||!r||!box||conflict||!$('ok').checked||block(d)||$('publishNow').hidden)return
+ if(mode==='demo'){
+  if(!confirm('模拟登记这条回复？演示不会向任何平台发送。'))return
+  r.sent=Date.now();r.copy=d;r.posted='demo';autoQueue=autoQueue.filter(q=>q.rid!==r.id);renderQueue();autoSave();save();render()
+  msg('模拟发布成功，可在已登记发布查看。');return
+ }
+ if(busy||dirty||autoRunning||generating){msg('请等待保存或起草结束后再确认');return}
+ const channel=$('channel').value
+ if(!r.platform.includes(channel))return alert('目标平台由评价来源决定，请将回复平台切回'+platformName(r.platform))
+ if(!confirm('将公开回复到 '+platformName(r.platform)+'。请核对原评价和回复，确认后立即发送。\n\n'+r.text+'\n\n'+d))return
+ posting=true;busy=true;document.querySelector('main').inert=true
+ try{
+  const res=await fetch('/publish',{method:'POST',headers:{'X-Shop':'1','Content-Type':'application/json'},body:JSON.stringify({space:mode,id:r.id,rev,platform:r.platform,text:d,confirmed:true}),signal:AbortSignal.timeout(38000)})
+  const result=await res.json()
+  if(result.state==='sent'){
+   applyState(await api(mode));msg('已收到平台回执，已记录发布结果')
+  }else alert(result.note||result.error||'未能确认结果，请先到平台核对。')
+ }catch{alert('连接中断，结果待核实。请先到商家后台确认，切勿重复发送。')}
+ finally{posting=false;busy=false;document.querySelector('main').inert=false
+  if($('ok')){$('ok').checked=false;gate();loadPublish(current)}}
+}
+function simulateFlow(){
+ if(mode!=='demo')return
+ const a=[5,'面条很好吃，鱼籽酱香浓，分量也足'],b=[5,'面里有头发']
+ const good={star:a[0],text:a[1]},risk={star:b[0],text:b[1]}
+ $('ht').textContent='自动回复试跑 · 仅模拟'
+ $('info').innerHTML='<p>这里演示两条评价的处理路径，使用模拟回执和规则文案。没有调用真实店铺或模型。</p>'+[good,risk].map(r=>{
+  let t=classify(r.star,r.text),d=baseDraft(r)
+  return '<blockquote>'+esc(r.text)+'</blockquote><p class="tag '+t.t+'">'+(t.t==='good'&&classify(0,r.text).t==='good'?'商业模式 · 新好评 → 模拟回执成功':'高星风险 → 暂停发布，转店主核实')+'</p><p>'+esc(d)+'</p>'
+ }).join('')+'<p>比赛模式逐条确认。关闭后可在右侧勾选店主确认，体验模拟发布。</p>'
+ $('help').showModal()
+}
+
+
 function editor(){let r=current
 if(!r){$('editor').innerHTML='<h2>暂无评价</h2><p>可切换筛选或导入新评价。</p>';return}
 let c=classify(r.star,r.text)
 $('editor').innerHTML='<div class=row><h2>'+(r.sent?'发布登记':'回复审核')+'</h2><span class="tag '+tier(r)+'">'+names[tier(r)]+'</span><small class=push>'+status(r)+'</small></div><blockquote>'+esc(r.text)+'</blockquote><div class=row><small>'+(r.t?'店主已校正 · ':'')+c.why+'</small>'+(r.sent||c.risk?'':'<select aria-label="校正分类" class=push onchange="reclass(this.value)">'+Object.keys(names).map(k=>'<option value="'+k+'" '+(tier(r)===k?'selected':'')+'>'+names[k]+'</option>').join('')+'</select>')+'</div><hr>'+
-(r.sent?'<small>店主登记于 '+new Date(r.sent).toLocaleString()+' · 草稿留档</small><blockquote>'+esc(r.copy)+'</blockquote><button onclick="reopen()">撤销登记</button>':
-'<div class=row><b>回复草稿</b><select id=channel onchange="changeChannel(this.value)" aria-label="回复平台"></select><button class=push onclick="regen()">换个说法 ↻</button></div><div class=row style="margin-top:10px"><select id=style><option>自然亲切</option><option>诚恳简短</option><option>武汉街坊口吻</option></select><button id=gen onclick="writeAI()">AI 生成回复</button><small id=origin>当前为规则初稿</small></div><textarea id=draft maxlength=450 oninput="changeDraft()" aria-label="回复草稿"></textarea><div id=hint></div><label><input type=checkbox id=ok onchange="gate()"> 我是店主，已核实内容及隐私，确认这条回复</label><div class=row><button id=copy class=main onclick="copyIt()">确认并复制</button><button onclick="pane(4)">售后</button><button id=sent onclick="mark()">已在平台发布，登记</button></div>')
-if(!r.sent){setChannels(r);$('origin').textContent=r.ai&&r.ai===r.edit?'AI 生成 · 请核实':r.edit?'已编辑草稿':'规则初稿';$('draft').value=r.edit??draft(r);gate();suggest()}}
+(r.sent?'<small>处理时间 '+new Date(r.sent).toLocaleString()+' · '+(r.posted==='auto'?'自动发布 · 已收回执':r.posted==='manual'?'确认发布 · 已收回执':r.posted==='demo'?'模拟发布':'手工登记')+'</small><blockquote>'+esc(r.copy)+'</blockquote>'+(r.posted&&r.posted!=='demo'?'':'<button onclick="reopen()">撤销登记</button>'):
+'<div class=row><b>回复草稿</b><select id=channel onchange="changeChannel(this.value)" aria-label="回复平台"></select><button class=push onclick="regen()">换个说法 ↻</button></div><div class=row style="margin-top:10px"><select id=style><option>自然亲切</option><option>诚恳简短</option><option>武汉街坊口吻</option></select><button id=gen onclick="writeAI()">AI 生成回复</button><small id=origin>当前为规则初稿</small></div><textarea id=draft maxlength=450 oninput="changeDraft()" aria-label="回复草稿"></textarea><div id=hint></div><label><input type=checkbox id=ok onchange="gate()"> 我是店主，已核实内容及隐私，确认这条回复</label><div class=row><button hidden id=publishNow class=main onclick="submitReply()" disabled>确认并发布</button><button id=copy onclick="copyIt()">确认并复制</button><button onclick="pane(4)">售后</button><button id=sent onclick="mark()">已在平台发布，登记</button></div><small id=routeNote></small>')
+if(!r.sent){setChannels(r);$('origin').textContent=r.ai&&r.ai===r.edit?'AI 生成 · 请核实':r.edit?'已编辑草稿':'规则初稿';$('draft').value=r.edit??draft(r);gate();suggest();loadPublish(r)}}
 function reclass(v){let r=current;if(!confirm('将重写草稿并撤销之前的复制状态，继续？')){editor();return}r.t=v;autoQueue=autoQueue.filter(q=>q.rid!==r.id);syncRows();buildQueue({silent:true});delete r.edit;delete r.copy;r.v=0;save();filter='all';render()}
 function regen(){let r=current;r.v=((r.v||0)+1)%3;$('draft').value=draft(r,r.v);changeDraft()}
 function changeDraft(){$('draft').dataset.hand='1';let r=current,d=$('draft').value;delete r.copy;delete r.edit;$('origin').textContent='已编辑草稿';$('ok').checked=false;if(!block(d))r.edit=d;save();gate();let pos=$('draft').selectionStart;let old=$('draft');if($('sent').dataset.copied){render();$('draft').value=d;$('draft').focus();$('draft').setSelectionRange(pos,pos);gate()}}
 function gate(){let r=current,d=$('draft').value,hit=block(d)
-$('copy').disabled=!!hit||!$('ok').checked;$('sent').disabled=!r.copy||r.copy!==d||!!hit
+if($('publishNow'))$('publishNow').disabled=posting||!!hit||!$('ok').checked;$('copy').disabled=!!hit||!$('ok').checked;$('sent').disabled=!r.copy||r.copy!==d||!!hit
 if(r.copy)$('sent').dataset.copied='1'
-$('hint').textContent=hit?'已拦截 · '+hit+'，请修改后再确认':r.copy?'已复制，尚未登记。请到商家后台发布后再登记。':classify(r.star,r.text).risk?'优先人工核实 · 请勿在公开区索要联系方式或承诺赔付':'请核对事实及措辞，确认后仅复制到剪贴板。'
+$('hint').textContent=hit?'已拦截 · '+hit+'，请修改后再确认':r.copy?'已复制，尚未登记。请到商家后台发布后再登记。':classify(r.star,r.text).risk?'优先人工核实 · 请勿在公开区索要联系方式或承诺赔付':'请核对事实及措辞，确认后选择复制或发布。'
 $('hint').style.background=hit?'#ffe3d7':''}
 
 async function copyIt(){let r=current,d=$('draft').value;if(conflict)return alert('请先解决同步冲突');if(!$('ok').checked||block(d))return
@@ -408,7 +461,7 @@ $('commit').disabled=!batch.length||batch.length>2000;if(dirty)flush()}}
 function testBox(){let data=RAW.map(([star,s])=>[star,s,star>=4?'good':star==3?'mid':'bad']).concat(tests.map(([t,s])=>[0,s,t])),bad=data.filter(([star,s,t])=>classify(star,s).t!==t)
 $('ht').textContent='分类自测 · 本地规则'
 $('info').innerHTML='<p>原包 50 条按星级分档，另加 20 条无星级人工预标案例。仅反映固定样本，不代表门店实测准确率。</p><h2>通过 '+(data.length-bad.length)+' / '+data.length+'　'+((1-bad.length/data.length)*100).toFixed(1)+'%</h2><p>未通过 '+bad.length+' 条</p>'+bad.map(x=>esc(x[1])).join('<br>')+'<details><summary>查看全部判定</summary>'+data.map(([star,s,t])=>'<p>'+esc(s)+'　预期 '+names[t]+' / 实际 '+names[classify(star,s).t]+'</p>').join('')+'</details>';$('help').showModal()}
-function helpBox(){$('ht').textContent='店主操作说明';$('info').innerHTML='<p>① 演示样本仅供测试，禁止当作真实评价发布。门店空间从空白开始。默认进入门店，练习请切换到演示空间。</p><p>② 选择「多平台导入」，一次选中多个 XLSX、CSV、TSV、TXT 文件，也可粘贴表格。优先按平台列，其次按工作表名和文件名识别。请核对各平台新增与跳过的条数。先删除隐私信息，自动打码只作辅助。</p><p>③ 低星、严重不满及卫生售后风险优先提醒。导入或接收授权接入数据时提醒，当前未获官方授权。店主可校正普通分类。</p><p>④ 编辑后重新确认，复制后到平台粘贴发布，再回本页登记。页面不会代发或自动验证结果。</p><p>⑤ 数据保存在电脑服务器，须定期备份。可导出 CSV 留档，请妥善保管。</p>';$('help').showModal()}
+function helpBox(){$('ht').textContent='店主操作说明';$('info').innerHTML='<p>① 演示样本仅供测试，禁止当作真实评价发布。门店空间从空白开始。默认进入门店，练习请切换到演示空间。</p><p>② 选择「多平台导入」，一次选中多个 XLSX、CSV、TSV、TXT 文件，也可粘贴表格。优先按平台列，其次按工作表名和文件名识别。请核对各平台新增与跳过的条数。先删除隐私信息，自动打码只作辅助。</p><p>③ 低星、严重不满及卫生售后风险优先提醒。导入或接收授权接入数据时提醒，当前未获官方授权。店主可校正普通分类。</p><p>④ 编辑后重新确认，复制后到平台粘贴发布，再回本页登记。授权接口可确认发布；商业模式需另行授权自动发布。</p><p>⑤ 数据保存在电脑服务器，须定期备份。可导出 CSV 留档，请妥善保管。</p>';$('help').showModal()}
 function exportData(sentOnly=false){let csv=[['空间','平台','星级','评价','分类','状态','复制内容','登记时间'],...rows.filter(r=>!sentOnly||r.sent).map(r=>[mode,platformName(r.platform),r.star||'',r.text,names[tier(r)],status(r),r.copy||'',r.sent?new Date(r.sent).toLocaleString():''])].map(row=>row.map(x=>'"'+(/^\s*[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv]));a.download=mode+'-评价记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
@@ -872,17 +925,20 @@ function configure(k){
  if(!desktop||!Object.hasOwn(sourceList,k))return
  settingsKey=k
  $('ht').textContent=platformName(sourceList[k])+' · 授权接入'
- $('info').innerHTML='<p>请使用有商家评价读取权限的应用或服务商。保存后替换本平台配置，凭证仅存于服务器电脑「门店数据」目录。请勿填写店铺登录密码。</p><form id=connectForm autocomplete=off><select id=connectType onchange="connectorFields()">'+(k==='douyin'?'<option value=douyin>抖音生活服务 · 餐饮评价查询</option>':'')+'<option value=provider>授权服务商 · 标准拉取接口</option><option value=off>停用主动拉取</option></select><div id=connectFields></div><p id=connectNote></p><button class=main>保存并应用</button></form>'
+ $('info').innerHTML='<p>请使用有商家评价读取权限的应用或服务商。保存后替换本平台配置，凭证仅存于服务器电脑「门店数据」目录。请勿填写店铺登录密码。</p><form id=connectForm autocomplete=off><select id=connectType onchange="connectorFields()">'+(k==='douyin'?'<option value=douyin>抖音生活服务 · 餐饮评价查询</option>':'')+'<option value=provider>授权服务商 · 标准拉取接口</option><option value=off>停用主动拉取及发布</option></select><div id=connectFields></div><p id=connectNote></p><button class=main>保存并应用</button></form>'
  connectorFields()
  $('connectForm').onsubmit=async e=>{e.preventDefault();if(!confirm('将替换本平台的拉取配置，是否继续？'))return
- try{await api('automation/config',{key:settingsKey,type:$('connectType').value,...Object.fromEntries(new FormData(e.target))});$('help').close();msg('设置已保存，请查看首次取数结果');monitor()}catch{$('connectNote').textContent='保存失败，请检查地址、授权信息和连接。'}}
+ const payload=Object.fromEntries(new FormData(e.target));if(payload.publishMode==='auto'){if(!confirm('商业模式会真实公开发布。确认已获店铺和平台许可，授权系统自动回复启用后新产生的低风险好评？'))return;payload.authorizeAuto=true}
+ try{await api('automation/config',{key:settingsKey,type:$('connectType').value,...payload});$('help').close();msg('设置已保存，请查看首次取数结果');monitor()}catch{$('connectNote').textContent='保存失败，请检查地址、授权信息和连接。'}}
  $('help').addEventListener('close',()=>{$('info').replaceChildren()},{once:true});$('help').showModal()
 }
+function toggleReplyUrl(){if($('replyUrl'))$('replyUrl').required=$('publishMode').value!=='off'}
 function connectorFields(){
  let t=$('connectType').value
  let fields=t==='douyin'?[['clientKey','Client Key'],['clientSecret','Client Secret','password'],['accountId','商户 ID'],['poiId','门店 ID（仅同步这一家）'],['days','首次回溯天数（1–89）','number']]:t==='provider'?[['url','服务商提供的 HTTPS 取数地址','url'],['token','服务商 Bearer 令牌','password']]:[]
  $('connectFields').innerHTML=fields.map(([k,n,t])=>'<label>'+n+'<input required autocomplete="off" style="display:block;width:100%" name="'+k+'" type="'+(t||'text')+'" '+(k==='days'?'min=1 max=89 value=1':'')+'></label>').join('')
- $('connectNote').textContent=t==='off'?'停止拉取，保留已收到的评价。':t==='douyin'?'需要餐饮评价查询权限。只读取未回复的文字评价。':'仅适用于符合随包《平台对接说明》的服务商接口。请勿填写商家后台网址。'
+ if(t!=='off')$('connectFields').insertAdjacentHTML('beforeend','<label>回复权限 <select id=publishMode name=publishMode onchange="toggleReplyUrl()"><option value=off>只接收，不发布</option><option value=confirm>比赛模式 · 店主逐条确认发布</option><option value=auto>商业模式 · 新好评自动发布</option></select></label>'+(t==='provider'?'<label>服务商回复接口（与取数地址同源）<input style="width:100%" type=url id=replyUrl name=replyUrl></label>':'')+'<small>只处理具有授权编号的评价。仅拉取的原始评价可发布。未确认回复状态、缺少时间、启用前的评价和风险反馈不会自动发送。队列设为全部人工确认或仅草稿也会暂停自动发布。</small>')
+ $('connectNote').textContent=t==='off'?'停止拉取，保留已收到的评价。':t==='douyin'?'读取未回复的文字评价。发布另需餐饮评价回复权限。':'仅适用于符合随包《平台对接说明》的服务商接口。请勿填写商家后台网址。'
 }
 async function automationAction(action,on){try{await api('automation/action',{action,on});msg('已提交，正在更新状态');monitor()}catch{msg('未能执行，请检查服务器连接')}}
 function monitor(){refreshMonitor()}
@@ -895,11 +951,12 @@ async function refreshMonitor(){
  $('nowSync').hidden=!desktop||mode==='demo'
  $('robotControls').innerHTML=mode==='demo'?'<b>演示空间 · 不接收真实数据，切换至门店查看同步状态。</b>':controls
  $('jobInfo').innerHTML=mode==='demo'?'':((st.unavailable?'<p>当前未安装本地模型，使用规则草稿。</p>':'')+'<p>后台 AI 任务　等待 '+(j.total-j.ready-j.failed)+'　已起草 '+j.ready+'　转人工 '+j.failed+(desktop&&j.failed?' <button onclick="automationAction(\'retry\')">重试失败项</button>':'')+'</p>'+(st.cfgError?'<strong>配置文件格式异常，主动取数已暂停。</strong>':'')+(desktop?'':'接入设置请在服务器电脑操作。'))
+ if(mode==='shop'&&st.delivery)$('jobInfo').insertAdjacentHTML('beforeend','<div>发布回执 '+st.delivery.sent+'　发送中 '+st.delivery.sending+'　明确拒绝 '+st.delivery.rejected+'　待核实 '+st.delivery.unknown+'</div>')
  const time=v=>new Date(v).toLocaleString('zh-CN',{hour12:false})
  $('feeds').innerHTML=Object.entries(sourceList).map(([k,p])=>{
  let f=rows.filter(r=>r.platform===p),r=st.sources[k],lines=[]
  if(mode==='shop'){
- lines.push(r.linked?(!s.pull?'取数暂停':r.pullError|| (r.pulling?'取数中':r.pull?'上次取数 '+time(r.pull)+' · 新增 '+r.pullCount:'等待首次取数')):'主动拉取未配置')
+ lines.push(r.publishMode==='auto'?'商业模式 · 新好评自动发':r.publishMode==='confirm'?'店主逐条确认发布':'接口发布关闭');lines.push(r.linked?(!s.pull?'取数暂停':r.pullError|| (r.pulling?'取数中':r.pull?'上次取数 '+time(r.pull)+' · 新增 '+r.pullCount:'等待首次取数')):'主动拉取未配置')
  if(r.push)lines.push('接口推送 '+time(r.push))
  if(r.file)lines.push('文件入库 '+time(r.file)+' · 新增 '+r.fileCount)
  if(r.fileError)lines.push(r.fileError)
@@ -934,4 +991,3 @@ setInterval(poll,2500);setInterval(()=>{if(active===7)refreshMonitor();if(active
 window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}}
 boot()
 </script></html>
-

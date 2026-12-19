@@ -54,6 +54,8 @@ db.prepare('DELETE FROM sessions WHERE expires<?').run(Date.now())
 db.prepare('INSERT INTO sessions VALUES(?,?)').run(hash(t),Date.now()+43200000)
 res.setHeader('Set-Cookie','txj='+t+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=43200');return send({ok:true})}
 if(!desktop&&!db.prepare('SELECT 1 FROM sessions WHERE id=? AND expires>?').get(sid,Date.now()))return send({},401)
+if(req.method==='GET'&&/^\/publish\/[0-9-]+$/.test(u))return send(automate.publisher.status(u.slice(9)))
+if(req.method==='POST'&&u==='/publish')return input(req,send,async x=>send(await automate.publisher.confirm(x)))
 if(req.method==='GET'&&u==='/automation/status')return send({...automate.state(),unavailable:!hasModel})
 if(req.method==='GET'&&/^\/automation\/draft\/[0-9-]+$/.test(u))return send({unavailable:!hasModel,...automate.draft(u.split('/').pop()),paused:!automate.state().setting.ai})
 if(desktop&&req.method==='POST'&&u==='/automation/action')return input(req,send,x=>send(automate.control(x)))
@@ -68,6 +70,18 @@ if(desktop&&req.method==='POST'&&u==='/automation/config')return input(req,send,
   v.douyin={type:'douyin',clientKey:x.clientKey.trim(),clientSecret:x.clientSecret.trim(),accountId:x.accountId.trim(),poiId:String(x.poiId),days:Math.min(89,Math.max(1,+x.days||1)),seconds:60}
  }else if(x.type==='off')v[x.key]={}
  else throw Error()
+
+ const c=v[x.key]
+ if(c.type&&x.publishMode&&x.publishMode!=='off'){
+  if(!['confirm','auto'].includes(x.publishMode))throw Error()
+  if(c.type==='provider'){
+   c.replyUrl=x.replyUrl
+   require('./connectors.cjs').providerUrl(c)
+  }else require('./connectors.cjs').int64(c.poiId)
+  if(x.publishMode==='auto'&&x.authorizeAuto!==true)throw Error()
+  c.publishMode=x.publishMode
+  c.since=Date.now()
+ }
  fs.writeFileSync(file+'.tmp',JSON.stringify(v,null,2));fs.renameSync(file+'.tmp',file);automate.control({action:'sync'});send({ok:true})
 })
 

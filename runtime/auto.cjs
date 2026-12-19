@@ -22,6 +22,8 @@ module.exports=function start({db,dir,generate,platforms,privacy,hash,isBusy,tra
    for(const r of before)if(!ids.has(r.id))db.prepare('DELETE FROM auto_job WHERE id=?').run(r.id)
  }
  function accept(k,items,via){
+   config()
+   const targets=new Map()
    const {rev,data,rows}=read(),seen=new Set(rows.map(reviewKey)),byId=new Set(rows.map(r=>r.id)),added=[]
    for(const a of items){
     if(!a||typeof a.text!=='string'||!a.text.trim()||a.text.length>2000||!Number.isInteger(a.star)||a.star<0||a.star>5)throw Error('内容或星级格式不正确')
@@ -32,7 +34,7 @@ module.exports=function start({db,dir,generate,platforms,privacy,hash,isBusy,tra
     if(api){r.feed=k;r.importTag=fingerprint(['id','',a.id])}
     else if(a.ref)r.importTag=fingerprint(a.ref[0]==='id'?a.ref:[...a.ref,r.star,r.text])
     if(byId.has(id)||seen.has(reviewKey(r)))continue
-    byId.add(id);seen.add(reviewKey(r));added.push(r)
+    byId.add(id);seen.add(reviewKey(r));added.push(r);if(api)targets.set(id,a)
    }
    if(added.length){
     data.reviews=JSON.stringify(added.concat(rows))
@@ -40,7 +42,7 @@ module.exports=function start({db,dir,generate,platforms,privacy,hash,isBusy,tra
     db.exec('BEGIN IMMEDIATE')
     try{
       db.prepare("INSERT OR REPLACE INTO state VALUES('shop',?,?)").run(rev+1,JSON.stringify(data))
-      for(const r of added)enqueue(r)
+      for(const r of added){enqueue(r);if(r.feed)publisher.attach(r,targets.get(r.id),cfg[k])}
       db.exec('COMMIT')
     }catch(e){db.exec('ROLLBACK');throw e}
    }
@@ -84,6 +86,7 @@ module.exports=function start({db,dir,generate,platforms,privacy,hash,isBusy,tra
  }
  let cfg={},cfgError=false
  function config(){try{let v=JSON.parse(fs.readFileSync(cfgFile,'utf8').replace(/^\uFEFF/,''));if(!v||typeof v!=='object')throw Error();cfg=v;cfgError=false}catch{cfgError=true;cfg={}}}
+ const publisher=require('./publish.cjs')({db,read,hash,config:k=>{config();return cfg[k]},transport})
  function configured(k){return cfg[k]?.type==='provider'||k==='douyin'&&cfg[k]?.type==='douyin'}
  async function pull(k){
    let c=cfg[k]
@@ -116,13 +119,14 @@ module.exports=function start({db,dir,generate,platforms,privacy,hash,isBusy,tra
     let latest=read().rows.find(x=>x.id===r.id)
     if(!latest||latest.edit||latest.sent||latest.copy||latest.text!==r.text)return
     db.prepare('UPDATE auto_job SET reply=?,note=NULL WHERE id=?').run(ans.reply,j.id)
+    if(setting.ai)await publisher.automatic(j.id,ans.reply).catch(()=>{/* Never retry a publish as part of drafting. */})
    }catch{
     db.prepare('UPDATE auto_job SET tries=tries+1,due=?,note=? WHERE id=?').run(Date.now()+10000*(j.tries+1),'待人工核实',j.id)
    }finally{aiRunning=false}
  }
  function state(){
    const jobs=db.prepare('SELECT count(*) AS total,count(reply) AS ready,coalesce(sum(tries>=3),0) AS failed FROM auto_job').get()
-   return {setting,jobs,cfgError,sources:Object.fromEntries(keys.map(k=>[k,{...stats[k],linked:configured(k),pulling:activePull.has(k),next:nextAt[k]||0}]))}
+   return {setting,jobs,delivery:publisher.summary(),cfgError,sources:Object.fromEntries(keys.map(k=>[k,{...stats[k],publishMode:cfg[k]?.publishMode||'off',linked:configured(k),pulling:activePull.has(k),next:nextAt[k]||0}]))}
  }
  function control(x){
    if(x.action==='sync'){nextAt={};tick()}
@@ -133,7 +137,7 @@ module.exports=function start({db,dir,generate,platforms,privacy,hash,isBusy,tra
  }
  function draft(id){return db.prepare('SELECT reply,tries FROM auto_job WHERE id=?').get(id)||{}}
  function startTimers(){tick();setInterval(tick,3500).unref();setInterval(()=>ai().catch(()=>{}),1600).unref()}
- return {accept,edited,scan,control,state,draft,startTimers,ai,pull,config}
+ return {publisher,accept,edited,scan,control,state,draft,startTimers,ai,pull,config}
 }
 
 
